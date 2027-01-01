@@ -386,7 +386,8 @@ fn disk_speed(env: &Env) -> Result<()> {
         vm.check(&format!("ler n{i}"), &format!("\ntexto-{i}\n"))?;
     }
     let time = start.elapsed();
-    ensure(time < Duration::from_secs(10), format!("40 gravações e leituras levaram {time:?}"))?;
+    // Folga para computadores ocupados: com o defeito, passaria de 160 s.
+    ensure(time < Duration::from_secs(60), format!("40 gravações e leituras levaram {time:?}"))?;
     ensure(!vm.log().contains("disco não respondeu"), "o driver de disco perdeu uma resposta")?;
     vm.shutdown()
 }

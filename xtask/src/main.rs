@@ -60,7 +60,12 @@ pub fn build() -> Result<PathBuf> {
     cargo(&["-p", "cplx-user", "--bins"], &out)?;
     cargo(&["-p", "cplx-kernel"], &out)?;
     let image = root().join("target").join("cplx-kernel.elf");
-    std::fs::copy(out.join("cplx-kernel"), &image).map_err(|e| e.to_string())?;
+    let new = std::fs::read(out.join("cplx-kernel")).map_err(|e| e.to_string())?;
+    // No Windows, a imagem não pode ser trocada enquanto um QEMU a usa.
+    if std::fs::read(&image).ok().as_ref() != Some(&new) {
+        std::fs::write(&image, new)
+            .map_err(|e| format!("não foi possível gravar {}; feche o QEMU que a usa ({e})", image.display()))?;
+    }
     Ok(image)
 }
 
