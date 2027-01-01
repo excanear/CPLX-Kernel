@@ -1,0 +1,15 @@
+[package]
+name = "cplx-kernel"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[[bin]]
+name = "cplx-kernel"
+test = false
+bench = false
+
+[dependencies]
+cplx-abi = { path = "../abi" }
+cplx-core = { path = "../core" }

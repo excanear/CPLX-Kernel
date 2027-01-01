@@ -1,0 +1,5 @@
+# O rustup instala esta versão sozinho na primeira compilação.
+[toolchain]
+channel = "1.99.1"
+components = ["rustfmt", "clippy"]
+targets = ["riscv64imac-unknown-none-elf"]
