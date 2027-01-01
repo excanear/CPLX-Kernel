@@ -39,6 +39,22 @@ na primeira vez; para usar outro disco, `cargo xtask run caminho.img`.
 Se o QEMU estiver em outro lugar, indique o executável `qemu-system-riscv64` na
 variável de ambiente `QEMU`.
 
+### Sem compilar
+
+Para só experimentar, instale o QEMU (passo 2), baixe `cplx-kernel.elf` da
+[página de versões](https://github.com/excanear/CPLX-Kernel/releases/latest) e,
+na pasta do arquivo, rode:
+
+```
+qemu-img create -f raw disco.img 8M
+qemu-system-riscv64 -machine virt -m 128M -display none -serial mon:stdio -global "virtio-mmio.force-legacy=false" -drive "file=disco.img,if=none,format=raw,id=d" -device "virtio-blk-device,drive=d" -kernel cplx-kernel.elf
+```
+
+A primeira linha cria o disco e só é necessária uma vez: repeti-la apaga os
+arquivos. No Windows, se os comandos não forem encontrados, rode antes
+`$env:PATH += ";C:\Program Files\qemu"` no PowerShell; para os acentos,
+`chcp 65001`.
+
 ## Testes
 
 ```
